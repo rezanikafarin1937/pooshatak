@@ -1,5 +1,5 @@
 {
-  "name": "poshak",
+  "name": "pooshatak",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,8 @@
   "dependencies": {
     "next": "16.5.2",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sass": "^1.109.0"
   },
   "devDependencies": {
     "@types/node": "^20",
