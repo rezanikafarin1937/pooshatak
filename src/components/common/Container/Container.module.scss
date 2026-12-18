@@ -1,0 +1,16 @@
+
+// @use "@/styles/variables" as *;
+
+.container {
+  width: calc(100% - 4rem);
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+
+  @media (max-width: $breakpoint-md) {
+    width: calc(100% - 2rem);
+  }
+
+  @media (max-width: $breakpoint-xs) {
+    width: calc(100% - 1.5rem);
+  }
+}

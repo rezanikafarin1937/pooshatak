@@ -1,4 +1,4 @@
-
+@use "../styles/variables" as *;
 @import "@fontsource/vazirmatn/400.css";
 @import "@fontsource/vazirmatn/500.css";
 @import "@fontsource/vazirmatn/600.css";
@@ -67,24 +67,4 @@ img {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #315047;
-}
-
-/* Wrapper */
-.wrapper {
-  width: calc(100% - 4rem);
-  max-width: 1440px;
-  margin: 0 auto;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .wrapper {
-    width: calc(100% - 2rem);
-  }
-}
-
-@media (max-width: 480px) {
-  .wrapper {
-    width: calc(100% - 1.5rem);
-  }
 }

@@ -1,0 +1,281 @@
+
+@use "@/styles/variables" as *;
+
+.categories {
+  padding: 64px 0 80px;
+  background-color: var(--color-background-light);
+}
+
+.container {
+  width: min(calc(100% - 48px), 1200px);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.heading {
+  max-width: 600px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--color-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.description {
+  margin-top: 8px;
+  color: var(--color-text-light);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.allCategories {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-bottom: 5px;
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  span {
+    font-size: 20px;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: var(--color-secondary);
+
+    span {
+      transform: translateX(-4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 5px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.card {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  text-decoration: none;
+  background-color: var(--color-primary-light);
+
+  &:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 4px;
+  }
+
+  &:hover {
+    .image {
+      transform: scale(1.06);
+    }
+
+    .cardArrow {
+      transform: translateX(-5px);
+      background-color: var(--color-secondary);
+    }
+  }
+}
+
+.imageWrapper {
+  position: relative;
+  aspect-ratio: 4 / 4.7;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    rgb(16 30 24 / 15%) 55%,
+    rgb(16 30 24 / 78%) 100%
+  );
+}
+
+.cardContent {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 22px;
+  color: #fff;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.cardDescription {
+  margin-top: 5px;
+  color: rgb(255 255 255 / 85%);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.cardArrow {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 14px;
+  border-radius: 50%;
+  color: var(--color-primary);
+  background-color: #fff;
+  font-size: 19px;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+@media (max-width: $breakpoint-lg) {
+  .grid {
+    gap: 16px;
+  }
+
+  .cardContent {
+    padding: 16px;
+  }
+
+  .cardTitle {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .categories {
+    padding: 44px 0 56px;
+  }
+
+  .container {
+    width: min(calc(100% - 32px), 700px);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .imageWrapper {
+    aspect-ratio: 4 / 4.8;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .allCategories {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .categories {
+    padding: 36px 0 44px;
+  }
+
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .description {
+    font-size: 12px;
+  }
+
+  .allCategories {
+    align-self: flex-start;
+  }
+
+  .grid {
+    gap: 10px;
+  }
+
+  .card {
+    border-radius: 10px;
+  }
+
+  .cardContent {
+    padding: 12px;
+  }
+
+  .cardTitle {
+    font-size: 15px;
+  }
+
+  .cardDescription {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .cardArrow {
+    width: 29px;
+    height: 29px;
+    margin-top: 9px;
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .cardArrow,
+  .allCategories,
+  .allCategories span {
+    transition: none;
+  }
+}

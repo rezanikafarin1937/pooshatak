@@ -1,0 +1,254 @@
+
+@use "@/styles/variables" as *;
+
+.hero {
+  padding: 48px 0 64px;
+  background-color: var(--color-background);
+  overflow: hidden;
+}
+
+.container {
+  width: min( calc(100% - 48px), 1200px);
+  min-height: 470px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 0;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+  color: var(--color-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  line-height: 1.6;
+
+  span {
+    display: block;
+    color: var(--color-primary);
+  }
+}
+
+.description {
+  max-width: 480px;
+  margin-top: 18px;
+  color: var(--color-text-light);
+  font-size: 16px;
+  line-height: 2.2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 4px;
+  }
+}
+
+.primaryButton {
+  color: #fff;
+  background-color: var(--color-primary);
+
+  &:hover {
+    background-color: var(--color-primary-dark);
+  }
+}
+
+.secondaryButton {
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  background-color: transparent;
+
+  &:hover {
+    color: #fff;
+    background-color: var(--color-primary);
+  }
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 42px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.noteLine {
+  width: 30px;
+  height: 1px;
+  background-color: var(--color-secondary);
+}
+
+.visual {
+  position: relative;
+  width: 100%;
+  min-height: 470px;
+  overflow: hidden;
+  border-radius: 18px;
+  background-color: var(--color-primary-light);
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.imageLabel {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 8px;
+  color: #fff;
+  background: rgb(36 61 54 / 65%);
+  backdrop-filter: blur(8px);
+
+  span:first-child {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  span:last-child {
+    font-size: 10px;
+    direction: ltr;
+  }
+}
+
+@media (max-width: $breakpoint-lg) {
+  .container {
+    gap: 30px;
+  }
+
+  .visual {
+    min-height: 410px;
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .hero {
+    padding: 28px 0 40px;
+  }
+
+  .container {
+    width: min(calc(100% - 32px), 600px);
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .content {
+    padding: 8px 0 0;
+  }
+
+  .title {
+    font-size: clamp(30px, 7vw, 42px);
+  }
+
+  .description {
+    font-size: 14px;
+  }
+
+  .visual {
+    min-height: 340px;
+  }
+
+  .note {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .container {
+    width: calc(100% - 28px);
+    gap: 22px;
+  }
+
+  .eyebrow {
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+
+  .title {
+    font-size: 30px;
+    line-height: 1.7;
+  }
+
+  .description {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .actions {
+    width: 100%;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 12px;
+  }
+
+  .visual {
+    min-height: 260px;
+    border-radius: 12px;
+  }
+
+  .imageLabel {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .secondaryButton {
+    transition: none;
+  }
+}

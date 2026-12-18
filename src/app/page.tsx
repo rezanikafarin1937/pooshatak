@@ -1,9 +1,15 @@
-import styles from "./page.module.scss";
+import Hero from "@/components/home/Hero/Hero";
+import Categories from "@/components/home/Categories/Categories"
+import FeaturedProducts from "@/components/home/FeaturedProducts/FeaturedProducts";
+import ShoppingBenefits from "@/components/home/ShoppingBenefits/ShoppingBenefits";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <h1>پوشاتک</h1>
-    </div>
+    <>
+      <Hero />
+      <Categories />
+      <FeaturedProducts />
+      <ShoppingBenefits />
+    </>
   );
 }
