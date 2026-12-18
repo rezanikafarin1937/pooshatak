@@ -3,34 +3,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+
 import styles from "./BottomNavigation.module.scss";
 
 const navigationItems = [
-  {
-    label: "خانه",
-    href: "/",
-    icon: "home",
-  },
-  {
-    label: "دسته‌ها",
-    href: "/category",
-    icon: "categories",
-  },
-  {
-    label: "جستجو",
-    href: "/search",
-    icon: "search",
-  },
-  {
-    label: "سبد خرید",
-    href: "/cart",
-    icon: "cart",
-  },
-  {
-    label: "حساب من",
-    href: "/account",
-    icon: "user",
-  },
+  { label: "خانه", href: "/", icon: "home" },
+  { label: "دسته‌ها", href: "/category/", icon: "categories" },
+  { label: "مقاله‌ها", href: "/articles/", icon: "articles" },
+  { label: "درباره ما", href: "/about/", icon: "about" },
+  { label: "تماس", href: "/contact/", icon: "contact" },
 ] as const;
 
 type IconName = (typeof navigationItems)[number]["icon"];
@@ -68,28 +49,31 @@ function NavigationIcon({ name }: { name: IconName }) {
         </svg>
       );
 
-    case "search":
+    case "articles":
       return (
         <svg {...commonProps}>
-          <circle cx="10.8" cy="10.8" r="6.8" />
-          <path d="m16 16 5 5" />
+          <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z" />
+          <path d="M4 4.5v17" />
+          <path d="M8 7h8" />
+          <path d="M8 11h8" />
+          <path d="M8 15h5" />
         </svg>
       );
 
-    case "cart":
+    case "about":
       return (
         <svg {...commonProps}>
-          <path d="M3 3h2l2.2 12.2a2 2 0 0 0 2 1.7h8.9a2 2 0 0 0 2-1.6L22 8H6" />
-          <circle cx="10" cy="21" r="1" />
-          <circle cx="18" cy="21" r="1" />
+          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="10" cy="7" r="4" />
+          <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M17 3.13a4 4 0 0 1 0 7.75" />
         </svg>
       );
 
-    case "user":
+    case "contact":
       return (
         <svg {...commonProps}>
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 21a8 8 0 0 1 16 0" />
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 3.09 5.18 2 2 0 0 1 5.08 3h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.11L9.06 10.9a16 16 0 0 0 4.04 4.04l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.84.58 2.8.7A2 2 0 0 1 22 16.92z" />
         </svg>
       );
   }
@@ -98,31 +82,42 @@ function NavigationIcon({ name }: { name: IconName }) {
 export default function BottomNavigation() {
   const pathname = usePathname();
 
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+
   return (
-    <nav className={styles.bottomNavigation} aria-label="ناوبری اصلی موبایل">
-      <ul className={styles.list}>
+    <nav
+      className={styles["bottom-navigation"]}
+      aria-label="ناوبری اصلی موبایل"
+    >
+      <ul className={styles["bottom-navigation__list"]}>
         {navigationItems.map((item) => {
+          const normalizedHref = item.href.replace(/\/+$/, "") || "/";
+
           const isActive =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname === item.href ||
-                pathname.startsWith(`${item.href}/`);
+            normalizedHref === "/"
+              ? normalizedPath === "/"
+              : normalizedPath === normalizedHref ||
+                normalizedPath.startsWith(`${normalizedHref}/`);
 
           return (
-            <li className={styles.item} key={item.href}>
+            <li
+              className={styles["bottom-navigation__item"]}
+              key={item.href}
+            >
               <Link
                 href={item.href}
-                className={`${styles.link} ${
-                  isActive ? styles.active : ""
+                className={`${styles["bottom-navigation__link"]} ${
+                  isActive ? styles["bottom-navigation__link--active"] : ""
                 }`}
-                aria-label={item.label}
                 aria-current={isActive ? "page" : undefined}
               >
-                <span className={styles.icon}>
+                <span className={styles["bottom-navigation__icon"]}>
                   <NavigationIcon name={item.icon} />
                 </span>
 
-                <span className={styles.label}>{item.label}</span>
+                <span className={styles["bottom-navigation__label"]}>
+                  {item.label}
+                </span>
               </Link>
             </li>
           );
