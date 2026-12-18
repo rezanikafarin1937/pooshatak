@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
 import BottomNavigation from "@/components/layout/BottomNavigation/BottomNavigation";
-
+import "@/app/globals.scss";
 import "./globals.scss";
 
 const SITE_NAME = "پوشاتک";
