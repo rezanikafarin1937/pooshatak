@@ -10,6 +10,10 @@ const contactInfo = {
   phones: ["09186936959", "09910396081"],
 };
 
+// تبدیل ارقام انگلیسی به فارسی برای نمایش
+const toPersianNumber = (value: string) =>
+  value.replace(/\d/g, (digit) => "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
+
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   contactInfo.address + "، اراک، ایران"
 )}`;
@@ -42,7 +46,6 @@ export default function ContactPage() {
     mainEntity: {
       "@type": "Organization",
       name: "پوشاتک",
-      telephone: contactInfo.phones,
       address: {
         "@type": "PostalAddress",
         streetAddress:
@@ -129,7 +132,7 @@ export default function ContactPage() {
                   className={styles["contact-card__phone"]}
                   dir="ltr"
                 >
-                  {phone}
+                  {toPersianNumber(phone)}
                 </a>
               ))}
             </div>
@@ -223,7 +226,7 @@ export default function ContactPage() {
             <div className={styles["contact-location__phones"]}>
               {contactInfo.phones.map((phone) => (
                 <a key={phone} href={`tel:${phone}`} dir="ltr">
-                  {phone}
+                  {toPersianNumber(phone)}
                 </a>
               ))}
             </div>

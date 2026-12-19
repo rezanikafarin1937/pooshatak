@@ -1,5 +1,8 @@
 
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import Container from "@/components/common/Container/Container";
 import HeaderActions from "./HeaderActions";
@@ -8,7 +11,18 @@ import MobileMenu from "./MobileMenu";
 
 import styles from "./Header.module.scss";
 
+const headerMenuItems = [
+  { id: "home", title: "خانه", href: "/" },
+  { id: "products", title: "محصولات", href: "/category/" },
+  { id: "articles", title: "مقالات", href: "/articles/" },
+  { id: "contact", title: "تماس", href: "/contact/" },
+];
+
 export default function Header() {
+  const pathname = usePathname();
+
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+
   return (
     <header className={styles.header}>
       <div className={styles.announcement}>
@@ -29,8 +43,50 @@ export default function Header() {
             aria-label="پوشاتک، صفحه اصلی"
           >
             <span className={styles.logoText}>پوشاتک</span>
-            <span className={styles.logoCaption}>انتخابی برای هر سلیقه</span>
+            <span className={styles.logoCaption}>
+              انتخابی برای هر سلیقه
+            </span>
           </Link>
+
+          {/* منوی افقی هدر */}
+          <nav
+            className={styles.headerMenu}
+            aria-label="منوی اصلی"
+          >
+            <ul className={styles.headerMenuList}>
+              {headerMenuItems.map((item) => {
+                const normalizedHref =
+                  item.href.replace(/\/+$/, "") || "/";
+
+                const isActive =
+                  normalizedHref === "/"
+                    ? normalizedPath === "/"
+                    : normalizedPath === normalizedHref ||
+                      normalizedPath.startsWith(
+                        `${normalizedHref}/`
+                      );
+
+                return (
+                  <li
+                    key={item.id}
+                    className={styles.headerMenuItem}
+                  >
+                    <Link
+                      href={item.href}
+                      className={`${styles.headerMenuLink} ${
+                        isActive
+                          ? styles.headerMenuLinkActive
+                          : ""
+                      }`}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
           <form
             action="/search"
@@ -67,3 +123,5 @@ export default function Header() {
     </header>
   );
 }
+
+
