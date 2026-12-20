@@ -1,16 +1,15 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import type { NavigationItem } from "@/types/navigation";
+import type { NavigationGroup } from "@/types/navigation";
 import { navigationItems } from "@/data/navigation";
 import styles from "./MobileMenu.module.scss";
 
 type NavigationTreeProps = {
-  items: NavigationItem[];
+  items: NavigationGroup[];
   onNavigate: () => void;
 };
 

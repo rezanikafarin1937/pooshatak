@@ -1,0 +1,65 @@
+
+{
+  "tags": [
+    {
+      "id": "formal",
+      "title": "مجلسی",
+      "slug": "formal"
+    },
+    {
+      "id": "all-season",
+      "title": "چهار فصل",
+      "slug": "all-season"
+    },
+    {
+      "id": "winter",
+      "title": "زمستانی",
+      "slug": "winter"
+    },
+    {
+      "id": "sports",
+      "title": "ورزشی",
+      "slug": "sports"
+    },
+    {
+      "id": "home",
+      "title": "خانگی",
+      "slug": "home"
+    },
+    {
+      "id": "summer",
+      "title": "تابستانی",
+      "slug": "summer"
+    },
+    {
+      "id": "spring",
+      "title": "بهاری",
+      "slug": "spring"
+    },
+    {
+      "id": "autumn",
+      "title": "پاییزی",
+      "slug": "autumn"
+    },
+    {
+      "id": "traditional",
+      "title": "محلی",
+      "slug": "traditional"
+    },
+    {
+      "id": "daily",
+      "title": "روز مره",
+      "slug": "daily"
+    },
+    {
+      "id": "sleepwear",
+      "title": "خواب",
+      "slug": "sleepwear"
+    },
+    {
+      "id": "work",
+      "title": "کار",
+      "slug": "work"
+    }
+  ]
+}

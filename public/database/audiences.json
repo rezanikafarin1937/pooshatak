@@ -1,0 +1,34 @@
+{
+  "audiences": [
+    {
+      "id": "women",
+      "title": "زنانه",
+      "slug": "women",
+      "parentId": null
+    },
+    {
+      "id": "men",
+      "title": "مردانه",
+      "slug": "men",
+      "parentId": null
+    },
+    {
+      "id": "kids",
+      "title": "بچگانه",
+      "slug": "kids",
+      "parentId": null
+    },
+    {
+      "id": "girls",
+      "title": "دخترانه",
+      "slug": "girls",
+      "parentId": "kids"
+    },
+    {
+      "id": "boys",
+      "title": "پسرانه",
+      "slug": "boys",
+      "parentId": "kids"
+    }
+  ]
+}

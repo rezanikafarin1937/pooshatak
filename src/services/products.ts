@@ -1,20 +1,11 @@
-
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { access } from "node:fs/promises";
+import path from "node:path";
 
-import type { RawProduct, Product } from "@/types/product";
+import type { Product as RawProduct } from "@/lib/data/products";
+import type { Product } from "@/types/product";
 
-type ProductsData = {
-  products: RawProduct[];
-};
-
-const databasePath = path.join(
-  process.cwd(),
-  "public",
-  "database",
-  "products.json"
-);
+import { products } from "@/lib/data/products";
+import { getCategoryById } from "@/lib/data/categories";
 
 const imagesDirectory = path.join(
   process.cwd(),
@@ -22,16 +13,6 @@ const imagesDirectory = path.join(
   "images",
   "products"
 );
-
-function parseNumber(value: string | number | null | undefined): number {
-  if (value === null || value === undefined || value === "") {
-    return 0;
-  }
-
-  const result = Number.parseFloat(String(value).replace(/,/g, ""));
-
-  return Number.isFinite(result) ? result : 0;
-}
 
 async function getProductImage(
   images: string[] | undefined
@@ -57,30 +38,47 @@ async function getProductImage(
   return null;
 }
 
-function normalizeProduct(raw: RawProduct, image: string | null): Product {
-  const discount = parseNumber(raw.discount);
+function normalizeProduct(
+  raw: RawProduct,
+  image: string | null
+): Product {
+  const discount = raw.discount;
+
+  let normalizedDiscount: Product["discount"] = null;
+
+  if (
+    discount &&
+    Number.isFinite(discount.value) &&
+    discount.value > 0
+  ) {
+    if (discount.type === "percentage") {
+      if (discount.value < 100) {
+        normalizedDiscount = discount;
+      }
+    } else if (discount.type === "fixed") {
+      normalizedDiscount = {
+        type: "fixed",
+        value: Math.min(discount.value, raw.price),
+      };
+    }
+  }
+
+  const category = raw.categoryId
+    ? getCategoryById(raw.categoryId)
+    : undefined;
 
   return {
     id: raw.id,
     title: raw.title,
-    price: parseNumber(raw.price),
-    discount:
-      discount > 0 && discount < 100
-        ? discount
-        : 0,
+    price: raw.price,
+    discount: normalizedDiscount,
     image,
-    category: raw.cat?.trim() || "سایر محصولات",
-    usage: raw.usage?.trim() || "",
+    category: category?.title ?? "سایر محصولات",
+    usage: raw.tags?.join("، ") ?? "",
   };
 }
 
 export async function getFeaturedProducts(): Promise<Product[]> {
-  const fileContent = await readFile(databasePath, "utf-8");
-
-  const data = JSON.parse(fileContent) as ProductsData;
-
-  const products = data.products ?? [];
-
   // انتخاب ۸ محصول انتهایی فهرست
   const selectedProducts = products.slice(-8).reverse();
 

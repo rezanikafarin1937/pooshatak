@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 
@@ -13,12 +12,23 @@ type ProductCardProps = {
 const priceFormatter = new Intl.NumberFormat("fa-IR");
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const hasDiscount =
-    product.discount > 0 && product.discount < 100;
+  const discount = product.discount;
 
-  const finalPrice = hasDiscount
-    ? Math.round(product.price * (1 - product.discount / 100))
-    : product.price;
+  const discountAmount =
+    discount?.type === "percentage"
+      ? Math.round((product.price * discount.value) / 100)
+      : discount?.type === "fixed"
+        ? discount.value
+        : 0;
+
+  const finalPrice = Math.max(0, product.price - discountAmount);
+
+  const hasDiscount = discountAmount > 0;
+
+  const discountLabel =
+    discount?.type === "percentage"
+      ? `${priceFormatter.format(discount.value)}٪ تخفیف`
+      : "تخفیف";
 
   const productHref = `/products/${encodeURIComponent(product.id)}`;
 
@@ -35,12 +45,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               src={product.image}
               alt={`${product.title}، ${product.category}`}
               fill
-              sizes="
-                (max-width: 576px) 46vw,
-                (max-width: 992px) 30vw,
-                (max-width: 1200px) 22vw,
-                270px
-              "
+              sizes="(max-width: 576px) 46vw, (max-width: 992px) 30vw, (max-width: 1200px) 22vw, 270px"
               className={styles["product-card__image"]}
             />
           ) : (
@@ -51,7 +56,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
           {hasDiscount && (
             <span className={styles["product-card__discount-badge"]}>
-              {priceFormatter.format(product.discount)}٪ تخفیف
+              {discountLabel}
             </span>
           )}
         </div>
@@ -74,9 +79,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             )}
 
             <p className={styles["product-card__price"]}>
-              <strong>
-                {priceFormatter.format(finalPrice)}
-              </strong>
+              <strong>{priceFormatter.format(finalPrice)}</strong>
               <span>تومان</span>
             </p>
           </div>

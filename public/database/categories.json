@@ -1,0 +1,22 @@
+{
+  "categories": [
+    {
+      "id": "bags",
+      "title": "کیف",
+      "slug": "bags",
+      "parentId": null
+    },
+    {
+      "id": "shoes",
+      "title": "کفش",
+      "slug": "shoes",
+      "parentId": null
+    },
+    {
+      "id": "underwear",
+      "title": "لباس زیر",
+      "slug": "underwear",
+      "parentId": null
+    }
+  ]
+}
