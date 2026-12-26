@@ -1,7 +1,10 @@
+
 import type { Metadata, Viewport } from "next";
+
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
 import BottomNavigation from "@/components/layout/BottomNavigation/BottomNavigation";
+
 import "@/app/globals.scss";
 import "./globals.scss";
 
@@ -25,13 +28,33 @@ export const metadata: Metadata = {
     template: "%s | پوشاتک",
   },
 
+  
+
   description: SITE_DESCRIPTION,
+
+  keywords: [
+    "پوشاتک",
+    "فروشگاه آنلاین پوشاک",
+    "خرید آنلاین لباس",
+    "خرید لباس زنانه",
+    "خرید لباس مردانه",
+    "خرید لباس بچگانه",
+    "پوشاک زنانه",
+    "پوشاک مردانه",
+    "پوشاک بچگانه",
+    "خرید کفش",
+    "خرید کیف",
+    "خرید اکسسوری",
+    "کیف و کفش",
+    "مد و پوشاک",
+    "فروشگاه لباس",
+  ],
 
   applicationName: SITE_NAME,
 
   authors: [
     {
-      name: SITE_NAME,
+      name: "رضا نیک آفرین",
     },
   ],
 
@@ -39,6 +62,14 @@ export const metadata: Metadata = {
   publisher: SITE_NAME,
 
   category: "shopping",
+
+  referrer: "origin-when-cross-origin",
+
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
 
   alternates: {
     canonical: "/",
@@ -80,6 +111,11 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+
+  // پس از دریافت کد تأیید گوگل، این بخش را فعال کن:
+  // verification: {
+  //   google: "YOUR_GOOGLE_VERIFICATION_CODE",
+  // },
 
   icons: {
     icon: "/favicon.ico",

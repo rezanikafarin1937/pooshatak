@@ -8,9 +8,9 @@ import styles from "./BottomNavigation.module.scss";
 
 const navigationItems = [
   { label: "خانه", href: "/", icon: "home" },
+  { label: "محصولات", href: "/products/", icon: "products" },
   { label: "دسته‌ها", href: "/category/", icon: "categories" },
   { label: "مقاله‌ها", href: "/articles/", icon: "articles" },
-  { label: "درباره ما", href: "/about/", icon: "about" },
   { label: "تماس", href: "/contact/", icon: "contact" },
 ] as const;
 
@@ -39,6 +39,16 @@ function NavigationIcon({ name }: { name: IconName }) {
         </svg>
       );
 
+    case "products":
+      return (
+        <svg {...commonProps}>
+          <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+          <path d="m3 8 9 5 9-5" />
+          <path d="M3 8v9l9 5 9-5V8" />
+          <path d="M12 13v9" />
+        </svg>
+      );
+
     case "categories":
       return (
         <svg {...commonProps}>
@@ -57,16 +67,6 @@ function NavigationIcon({ name }: { name: IconName }) {
           <path d="M8 7h8" />
           <path d="M8 11h8" />
           <path d="M8 15h5" />
-        </svg>
-      );
-
-    case "about":
-      return (
-        <svg {...commonProps}>
-          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-          <circle cx="10" cy="7" r="4" />
-          <path d="M20 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M17 3.13a4 4 0 0 1 0 7.75" />
         </svg>
       );
 

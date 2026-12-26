@@ -80,7 +80,8 @@ function normalizeProduct(
 
 export async function getFeaturedProducts(): Promise<Product[]> {
   // انتخاب ۸ محصول انتهایی فهرست
-  const selectedProducts = products.slice(-8).reverse();
+  // const selectedProducts = products.slice(-8).reverse();
+   const selectedProducts = products.slice(0,8).reverse();
 
   return Promise.all(
     selectedProducts.map(async (product) => {
@@ -90,3 +91,14 @@ export async function getFeaturedProducts(): Promise<Product[]> {
     })
   );
 }
+
+export async function getAllProducts(): Promise<Product[]> {
+  return Promise.all(
+    products.map(async (product) => {
+      const image = await getProductImage(product.images);
+
+      return normalizeProduct(product, image);
+    })
+  );
+}
+

@@ -1,0 +1,56 @@
+.products-list {
+  width: 100%;
+  min-width: 0;
+
+  &__grid {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    min-width: 0;
+    height: 100%;
+  }
+
+  &__status {
+    margin: 24px 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  &__sentinel {
+    width: 100%;
+    height: 1px;
+  }
+}
+
+// تبلت کوچک: ۳ کارت
+@media (min-width: 577px) and (max-width: 767px) {
+  .products-list__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+// تبلت: ۴ کارت
+@media (min-width: 768px) and (max-width: 1024px) {
+  .products-list__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+// دسکتاپ: ۵ کارت
+@media (min-width: 1025px) {
+  .products-list__grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+}

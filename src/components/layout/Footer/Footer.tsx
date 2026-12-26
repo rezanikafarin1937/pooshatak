@@ -1,20 +1,23 @@
+
 import Link from "next/link";
+
 import styles from "./Footer.module.scss";
 
 const categoryLinks = [
-  { id: "women", title: "پوشاک زنانه", href: "/category/women" },
-  { id: "men", title: "پوشاک مردانه", href: "/category/men" },
-  { id: "kids", title: "پوشاک بچگانه", href: "/category/kids" },
-  { id: "shoes", title: "کفش", href: "/category/shoes" },
-  { id: "bags", title: "کیف", href: "/category/bags" },
-  { id: "accessories", title: "اکسسوری", href: "/category/accessories" },
+  { id: "women", title: "پوشاک زنانه", href: "/category/women/" },
+  { id: "men", title: "پوشاک مردانه", href: "/category/men/" },
+  { id: "kids", title: "پوشاک بچگانه", href: "/category/kids/" },
+  { id: "shoes", title: "کفش", href: "/category/shoes/" },
+  { id: "bags", title: "کیف", href: "/category/bags/" },
+  { id: "accessories", title: "اکسسوری", href: "/category/accessories/" },
 ];
 
 const quickLinks = [
   { id: "home", title: "صفحه اصلی", href: "/" },
-  { id: "women", title: "محصولات زنانه", href: "/category/women" },
-  { id: "men", title: "محصولات مردانه", href: "/category/men" },
-  { id: "kids", title: "محصولات بچگانه", href: "/category/kids" },
+  { id: "products", title: "تمام محصولات", href: "/products/" },
+  { id: "articles", title: "مقالات", href: "/articles/" },
+  { id: "about", title: "درباره ما", href: "/about/" },
+  { id: "contact", title: "تماس با ما", href: "/contact/" },
 ];
 
 export default function Footer() {
@@ -49,7 +52,7 @@ export default function Footer() {
 
           <nav
             className={styles.footer__navigation}
-            aria-label="لینک‌های اصلی سایت"
+            aria-label="لینک‌های اصلی پوشاتک"
           >
             <h2 className={styles.footer__heading}>
               دسترسی سریع
@@ -139,128 +142,3 @@ export default function Footer() {
     </footer>
   );
 }
-
-
-
-
-
-
-
-
-
-
-// import Link from "next/link";
-
-// import styles from "./Footer.module.scss";
-
-// const categoryLinks = [
-//   { id: "women", title: "پوشاک زنانه", href: "/category/women" },
-//   { id: "men", title: "پوشاک مردانه", href: "/category/men" },
-//   { id: "kids", title: "پوشاک بچگانه", href: "/category/kids" },
-//   { id: "shoes", title: "کفش", href: "/category/shoes" },
-//   { id: "bags", title: "کیف", href: "/category/bags" },
-//   { id: "accessories", title: "اکسسوری", href: "/category/accessories" },
-// ];
-
-// const quickLinks = [
-//   { id: "home", title: "صفحه اصلی", href: "/" },
-//   { id: "women", title: "محصولات زنانه", href: "/category/women" },
-//   { id: "men", title: "محصولات مردانه", href: "/category/men" },
-//   { id: "kids", title: "محصولات بچگانه", href: "/category/kids" },
-// ];
-
-// export default function Footer() {
-//   const currentYear = new Date().getFullYear();
-
-//   return (
-//     <footer className={styles.footer}>
-//       <div className={styles["footer__container"]}>
-//         <div className={styles["footer__main"]}>
-//           <div className={styles["footer__brand"]}>
-//             <Link
-//               href="/"
-//               className={styles["footer__logo"]}
-//               aria-label="پوشاتک، صفحه اصلی"
-//             >
-//               <span className={styles["footer__logo-text"]}>
-//                 پوشاتک
-//               </span>
-
-//               <span className={styles["footer__logo-dot"]} />
-//             </Link>
-
-//             <p className={styles["footer__description"]}>
-//               پوشاتک، فضایی برای آشنایی با مجموعه‌ای از پوشاک،
-//               کفش، کیف و اکسسوری؛ با انتخاب‌هایی متنوع برای
-//               سبک‌ها و سلیقه‌های مختلف.
-//             </p>
-//           </div>
-
-//           <nav
-//             className={styles["footer__navigation"]}
-//             aria-label="دسترسی سریع"
-//           >
-//             <h2 className={styles["footer__heading"]}>
-//               دسترسی سریع
-//             </h2>
-
-//             <ul className={styles["footer__list"]}>
-//               {quickLinks.map((item) => (
-//                 <li
-//                   key={item.id}
-//                   className={styles["footer__list-item"]}
-//                 >
-//                   <Link
-//                     href={item.href}
-//                     className={styles["footer__link"]}
-//                   >
-//                     {item.title}
-//                   </Link>
-//                 </li>
-//               ))}
-//             </ul>
-//           </nav>
-
-//           <nav
-//             className={styles["footer__navigation"]}
-//             aria-label="دسته‌بندی محصولات"
-//           >
-//             <h2 className={styles["footer__heading"]}>
-//               دسته‌بندی محصولات
-//             </h2>
-
-//             <ul className={styles["footer__list"]}>
-//               {categoryLinks.map((item) => (
-//                 <li
-//                   key={item.id}
-//                   className={styles["footer__list-item"]}
-//                 >
-//                   <Link
-//                     href={item.href}
-//                     className={styles["footer__link"]}
-//                   >
-//                     {item.title}
-//                   </Link>
-//                 </li>
-//               ))}
-//             </ul>
-//           </nav>
-//         </div>
-
-//         <div className={styles["footer__bottom"]}>
-//           <p className={styles["footer__copyright"]}>
-//             © {currentYear} پوشاتک؛ تمامی حقوق محفوظ است.
-//           </p>
-
-//           <Link
-//             href="/"
-//             className={styles["footer__back-home"]}
-//           >
-//             بازگشت به صفحه اصلی
-//             <span aria-hidden="true">↑</span>
-//           </Link>
-//         </div>
-//       </div>
-//     </footer>
-//   );
-// }

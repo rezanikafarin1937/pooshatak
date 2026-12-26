@@ -1,30 +1,17 @@
-
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import Container from "@/components/common/Container/Container";
 import HeaderActions from "./HeaderActions";
 import MainNavigation from "./MainNavigation";
 import MobileMenu from "./MobileMenu";
+import Navbar from "./Navbar";
 
 import styles from "./Header.module.scss";
 
-const headerMenuItems = [
-  { id: "home", title: "خانه", href: "/" },
-  { id: "products", title: "محصولات", href: "/category/" },
-  { id: "articles", title: "مقالات", href: "/articles/" },
-  { id: "contact", title: "تماس", href: "/contact/" },
-];
-
 export default function Header() {
-  const pathname = usePathname();
-
-  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
-
   return (
     <header className={styles.header}>
+      {/* Announcement */}
       <div className={styles.announcement}>
         <Container>
           <p>پوشاتک؛ انتخابی برای سلیقه‌های متفاوت</p>
@@ -33,69 +20,41 @@ export default function Header() {
 
       <Container>
         <div className={styles.main}>
+          {/* Mobile Menu */}
           <div className={styles.mobileMenu}>
             <MobileMenu />
           </div>
 
+          {/* Website Logo */}
           <Link
             href="/"
             className={styles.logo}
-            aria-label="پوشاتک، صفحه اصلی"
+            aria-label="پوشاتک؛ صفحه اصلی فروشگاه"
           >
             <span className={styles.logoText}>پوشاتک</span>
+
             <span className={styles.logoCaption}>
               انتخابی برای هر سلیقه
             </span>
           </Link>
 
-          {/* منوی افقی هدر */}
-          <nav
-            className={styles.headerMenu}
-            aria-label="منوی اصلی"
-          >
-            <ul className={styles.headerMenuList}>
-              {headerMenuItems.map((item) => {
-                const normalizedHref =
-                  item.href.replace(/\/+$/, "") || "/";
+          {/* Main Navbar */}
+          <Navbar />
 
-                const isActive =
-                  normalizedHref === "/"
-                    ? normalizedPath === "/"
-                    : normalizedPath === normalizedHref ||
-                      normalizedPath.startsWith(
-                        `${normalizedHref}/`
-                      );
-
-                return (
-                  <li
-                    key={item.id}
-                    className={styles.headerMenuItem}
-                  >
-                    <Link
-                      href={item.href}
-                      className={`${styles.headerMenuLink} ${
-                        isActive
-                          ? styles.headerMenuLinkActive
-                          : ""
-                      }`}
-                      aria-current={isActive ? "page" : undefined}
-                    >
-                      {item.title}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-
+          {/* Product Search */}
           <form
             action="/search"
             method="get"
             role="search"
             className={styles.search}
+            aria-label="جستجو در فروشگاه پوشاتک"
           >
-            <button type="submit" aria-label="جستجو">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
+            <button type="submit" aria-label="اجرای جستجو">
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
                 <circle cx="10.8" cy="10.8" r="6.8" />
                 <path d="m16 16 4.5 4.5" />
               </svg>
@@ -105,23 +64,27 @@ export default function Header() {
               type="search"
               name="q"
               placeholder="دنبال چه چیزی می‌گردید؟"
-              aria-label="جستجوی محصولات"
+              aria-label="جستجوی محصولات فروشگاه"
+              autoComplete="off"
             />
           </form>
 
+          {/* Header Actions */}
           <div className={styles.actions}>
             <HeaderActions />
           </div>
         </div>
       </Container>
 
-      <div className={styles.navigation}>
+      {/* Main Navigation */}
+      <nav
+        className={styles.navigation}
+        aria-label="دسته‌بندی‌های اصلی فروشگاه"
+      >
         <Container>
           <MainNavigation />
         </Container>
-      </div>
+      </nav>
     </header>
   );
 }
-
-
