@@ -90,3 +90,13 @@ export function searchProducts(query: string): Product[] {
   );
 }
 
+export function getProductsByAudienceAndCategory(
+  audienceId: string,
+  categoryId: string
+): Product[] {
+  return products.filter(
+    (product) =>
+      product.audienceId === audienceId &&
+      product.categoryId === categoryId
+  );
+}

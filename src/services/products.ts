@@ -1,21 +1,26 @@
+
 import { access } from "node:fs/promises";
 import path from "node:path";
 
 import type { Product as RawProduct } from "@/lib/data/products";
 import type { Product } from "@/types/product";
 
-import { products } from "@/lib/data/products";
 import { getCategoryById } from "@/lib/data/categories";
+
+import {
+  products,
+  getProductsByAudienceAndCategory as filterProducts,
+} from "@/lib/data/products";
 
 const imagesDirectory = path.join(
   process.cwd(),
   "public",
   "images",
-  "products"
+  "products",
 );
 
 async function getProductImage(
-  images: string[] | undefined
+  images: string[] | undefined,
 ): Promise<string | null> {
   if (!images?.length) return null;
 
@@ -40,17 +45,13 @@ async function getProductImage(
 
 function normalizeProduct(
   raw: RawProduct,
-  image: string | null
+  image: string | null,
 ): Product {
   const discount = raw.discount;
 
   let normalizedDiscount: Product["discount"] = null;
 
-  if (
-    discount &&
-    Number.isFinite(discount.value) &&
-    discount.value > 0
-  ) {
+  if (discount && Number.isFinite(discount.value) && discount.value > 0) {
     if (discount.type === "percentage") {
       if (discount.value < 100) {
         normalizedDiscount = discount;
@@ -79,16 +80,15 @@ function normalizeProduct(
 }
 
 export async function getFeaturedProducts(): Promise<Product[]> {
-  // انتخاب ۸ محصول انتهایی فهرست
-  // const selectedProducts = products.slice(-8).reverse();
-   const selectedProducts = products.slice(0,8).reverse();
+  // انتخاب ۸ محصول ابتدایی فهرست به‌صورت معکوس
+  const selectedProducts = products.slice(0, 8).reverse();
 
   return Promise.all(
     selectedProducts.map(async (product) => {
       const image = await getProductImage(product.images);
 
       return normalizeProduct(product, image);
-    })
+    }),
   );
 }
 
@@ -98,7 +98,40 @@ export async function getAllProducts(): Promise<Product[]> {
       const image = await getProductImage(product.images);
 
       return normalizeProduct(product, image);
-    })
+    }),
   );
 }
 
+export async function getProductsByAudienceAndCategory(
+  audienceId: string,
+  categoryId: string,
+): Promise<Product[]> {
+  const selectedProducts = filterProducts(
+    audienceId,
+    categoryId,
+  );
+
+  return Promise.all(
+    selectedProducts.map(async (product) => {
+      const image = await getProductImage(product.images);
+
+      return normalizeProduct(product, image);
+    }),
+  );
+}
+
+export async function getProductsByAudience(
+  audienceId: string,
+): Promise<Product[]> {
+  const selectedProducts = products.filter(
+    (product) => product.audienceId === audienceId,
+  );
+
+  return Promise.all(
+    selectedProducts.map(async (product) => {
+      const image = await getProductImage(product.images);
+
+      return normalizeProduct(product, image);
+    }),
+  );
+}

@@ -17,6 +17,12 @@
       "title": "لباس زیر",
       "slug": "underwear",
       "parentId": null
+    },
+    {
+      "id": "clothing",
+      "title": "لباس",
+      "slug": "clothing",
+      "parentId": null
     }
   ]
 }

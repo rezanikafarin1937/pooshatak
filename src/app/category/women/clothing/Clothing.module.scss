@@ -1,0 +1,124 @@
+
+.women-clothing {
+  padding: 24px 0 48px;
+
+  &__breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 32px;
+    color: var(--color-text);
+    font-size: 13px;
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--color-secondary);
+      }
+    }
+
+    span[aria-current="page"] {
+      color: var(--color-secondary);
+    }
+  }
+
+  &__header {
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    margin: 0 0 16px;
+    color: var(--color-text);
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  &__description {
+    max-width: 800px;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 2;
+  }
+
+  &__products {
+    margin-top: 32px;
+  }
+
+  &__products-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__products-title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__count {
+    flex-shrink: 0;
+    color: var(--color-text);
+    font-size: 13px;
+  }
+
+  &__empty {
+    margin: 32px 0;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    color: var(--color-text);
+    text-align: center;
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  @media (max-width: 768px) {
+    padding: 20px 0 36px;
+
+    &__breadcrumb {
+      margin-bottom: 24px;
+      font-size: 12px;
+    }
+
+    &__header {
+      margin-bottom: 24px;
+    }
+
+    &__title {
+      font-size: 23px;
+    }
+
+    &__description {
+      font-size: 14px;
+    }
+
+    &__products-title {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    &__products-header {
+      gap: 8px;
+    }
+
+    &__products-title {
+      font-size: 16px;
+    }
+
+    &__count {
+      font-size: 12px;
+    }
+  }
+}
