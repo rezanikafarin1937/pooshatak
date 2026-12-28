@@ -1,0 +1,137 @@
+.accessories-page {
+  padding: 24px 0 48px;
+  color: var(--color-text);
+
+  &__breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    color: #777;
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--color-secondary);
+      }
+    }
+  }
+
+  &__header {
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    margin: 0 0 14px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.8;
+  }
+
+  &__description {
+    max-width: 850px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 2.2;
+    color: #666;
+  }
+
+  &__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      color: var(--color-primary);
+      text-decoration: none;
+      font-size: 14px;
+      transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+      &:hover {
+        color: #fff;
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+      }
+    }
+  }
+
+  &__products {
+    margin-top: 32px;
+  }
+
+  &__products-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__products-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__count {
+    font-size: 13px;
+    color: #777;
+    white-space: nowrap;
+  }
+
+  &__empty {
+    padding: 40px 16px;
+    text-align: center;
+    color: #777;
+    line-height: 2;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+  }
+
+  @media (max-width: 576px) {
+    padding-top: 16px;
+
+    &__breadcrumb {
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    &__title {
+      font-size: 22px;
+    }
+
+    &__description {
+      font-size: 14px;
+    }
+
+    &__categories {
+      gap: 8px;
+
+      a {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+    }
+
+    &__products-title {
+      font-size: 17px;
+    }
+  }
+}

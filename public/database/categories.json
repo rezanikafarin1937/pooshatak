@@ -23,6 +23,12 @@
       "title": "لباس",
       "slug": "clothing",
       "parentId": null
+    },
+    {
+      "id": "accessories",
+      "title": "اکسسوری",
+      "slug": "accessories",
+      "parentId": null
     }
   ]
 }

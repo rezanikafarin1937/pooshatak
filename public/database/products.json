@@ -46,8 +46,8 @@
       "price": 299900,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "چرم مصنوعی",
         "model": "مهرداد",
@@ -88,8 +88,8 @@
       "price": 699900,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه گلکسی",
         "model": "آدیداس",
@@ -129,8 +129,8 @@
         "value": 10
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "ملانژ",
         "model": "بهراد",
@@ -427,8 +427,8 @@
       "price": 399900,
       "discount": null,
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "دورس ( بدون کرک )",
         "model": "POOH",
@@ -469,8 +469,8 @@
         "value": 25
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نبه یک رو",
         "model": "و تیکه Koromi",
@@ -508,8 +508,8 @@
       "price": 369900,
       "discount": null,
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه یک رو",
         "model": "دو تیکه اسپرت ( کودک )",
@@ -557,8 +557,8 @@
         "value": 21
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "فوتر",
         "model": "اسپرت",
@@ -591,8 +591,8 @@
       "price": 499900,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "فوتر",
         "model": "اسپرت",
@@ -708,8 +708,8 @@
         "value": 25
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "خز پر تراکم",
         "model": "خزدار",
@@ -746,8 +746,8 @@
         "value": 12
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "ماکان",
         "model": "نیواد",
@@ -820,8 +820,8 @@
         "value": 20
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه ماکان",
         "model": "مردونه شیری",
@@ -856,8 +856,8 @@
       "price": 210000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ و پنبه",
         "model": "رکابی",
@@ -894,8 +894,8 @@
         "value": 20
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "خز پر تراکم",
         "model": "پمپی",
@@ -929,9 +929,9 @@
       "title": "دامن مشکی بلند",
       "price": 820000,
       "discount": null,
-      "audienceId": null,
-      "categoryId": null,
-      "productType": null,
+      "audienceId": "women",
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "کرپ",
         "model": "مشکی بلند",
@@ -970,8 +970,8 @@
         "value": 20
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "دورس سه نخ داخل کرک",
         "model": "جاگر آکو",
@@ -1012,8 +1012,8 @@
         "value": 20
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "خز پر تراکم",
         "model": "ساده خز",
@@ -1052,8 +1052,8 @@
         "value": 20
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "خز پر تراکم",
         "model": "پمپی کودک",
@@ -1088,8 +1088,8 @@
       "price": 210000,
       "discount": null,
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "underwear",
+      "productType": "underwear",
       "attributes": {
         "material": "پنبه گلکسی",
         "model": "آموزشی کودک خرسی",
@@ -1127,8 +1127,8 @@
         "value": 20
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "shoes",
+      "productType": "shoes",
       "attributes": {
         "material": "خز ( داخل خز )",
         "model": "یونیکورن",
@@ -1173,8 +1173,8 @@
         "value": 20
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "دورس دو نخ ( بدون کرک )",
         "model": "دورس دخترانه ( کودک )",
@@ -1216,8 +1216,8 @@
         "value": 20
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "دورس ( بدون کرک )",
         "model": "اسلش مغزی دوزی",
@@ -1881,8 +1881,8 @@
         "value": 23
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ",
         "model": "قواره دار",
@@ -1917,8 +1917,8 @@
       "price": 500000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ و پنبه",
         "model": "آستین بلند",
@@ -1954,8 +1954,8 @@
       "price": 430000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "لینن",
         "model": "آروکو",
@@ -1996,8 +1996,8 @@
       "price": 430000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "ژاکارد کوک دوزی",
         "model": "راوین",
@@ -2038,8 +2038,8 @@
       "price": 430000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "لینن",
         "model": "سینان",
@@ -2081,8 +2081,8 @@
       "price": 520000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ",
         "model": "راه راه سهند",
@@ -2117,8 +2117,8 @@
       "price": 520000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ",
         "model": "باکسی اهورا",
@@ -2155,8 +2155,8 @@
         "value": 23
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ",
         "model": "سایزبزرگ",
@@ -2200,8 +2200,8 @@
       "price": 520000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ",
         "model": "شهاب",
@@ -2236,8 +2236,8 @@
       "price": 520000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ",
         "model": "پندار",
@@ -2272,8 +2272,8 @@
       "price": 520000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ",
         "model": "پندار",
@@ -2311,8 +2311,8 @@
         "value": 15
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "تترون",
         "model": "چهارخونه هیراد",
@@ -2353,8 +2353,8 @@
       "price": 620000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "گلکسی پنبه",
         "model": "اسلش",
@@ -2392,8 +2392,8 @@
       "price": 700000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "ملانژ",
         "model": "زامیار",
@@ -2431,8 +2431,8 @@
       "price": 700000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه گلکسی",
         "model": "آدیداس",
@@ -2468,8 +2468,8 @@
       "price": 700000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "گلکسی پنبه",
         "model": "دارا",
@@ -2508,8 +2508,8 @@
       "price": 700000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "گلکسی پنبه",
         "model": "دو نایک",
@@ -2548,8 +2548,8 @@
       "price": 700000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "گلکسی پنبه",
         "model": "Reebok ufc",
@@ -2588,8 +2588,8 @@
       "price": 750000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "غواصی",
         "model": "ALO",
@@ -2624,8 +2624,8 @@
       "price": 430000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "گلکسی پنبه",
         "model": "مشکی NY",
@@ -2664,8 +2664,8 @@
         "value": 33
       },
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "shoes",
+      "productType": "shoes",
       "attributes": {
         "material": "چرم مصنوعی",
         "model": "بالنسیاگا ( نوجوان )",
@@ -2706,8 +2706,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "حوران",
@@ -2745,8 +2745,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "بگ لابورا",
@@ -2785,8 +2785,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "بگ لابورا",
@@ -2826,8 +2826,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "بگ کیمیا",
@@ -2865,8 +2865,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "بگ یوکابد",
@@ -2904,8 +2904,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "بگ پرستیژ",
@@ -2943,8 +2943,8 @@
       "price": 600000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "کرپ مازراتی",
         "model": "کرپ بوت کات آوینا",
@@ -2983,8 +2983,8 @@
       "price": 900000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین واید لگ لایف",
@@ -3022,8 +3022,8 @@
       "price": 900000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین فول بگ کوتاه پلینا",
@@ -3061,8 +3061,8 @@
       "price": 800000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین مام آرمیلا",
@@ -3100,8 +3100,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین نیم بگ پرند",
@@ -3139,8 +3139,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین فول بگ نوشیکا",
@@ -3178,8 +3178,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین کراپ بگ ژانیکا",
@@ -3217,8 +3217,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین فول بگ کانیلا",
@@ -3256,8 +3256,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین فول بگ فونیکا",
@@ -3295,8 +3295,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین کراپ بگ مینو",
@@ -3334,8 +3334,8 @@
       "price": 1100000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "جین غیر کشی",
         "model": "جین واید لگ لیوسا",
@@ -3373,8 +3373,8 @@
       "price": 650000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "کرپ مازرات",
         "model": "پاکتی هرمس",
@@ -3414,8 +3414,8 @@
       "price": 700000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "کرپ مازراتی",
         "model": "دمپا اسپانیش سوفیا",
@@ -3455,8 +3455,8 @@
       "price": 700000,
       "discount": null,
       "audienceId": "girls",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "کرپ مازراتی",
         "model": "دمپا اسپانیش سوفیا",
@@ -3497,8 +3497,8 @@
       "price": 500000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "دورس 2 نخ ( بدون کرک )",
         "model": "Gap",
@@ -3539,8 +3539,8 @@
       "price": 500000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه پاییزی",
         "model": "آستین بلند ساده",
@@ -3583,8 +3583,8 @@
       "price": 400000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه",
         "model": "الوین",
@@ -3621,8 +3621,8 @@
       "price": 300000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ و پنبه",
         "model": "پونه",
@@ -3652,8 +3652,8 @@
       "price": 400000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه",
         "model": "الوین",
@@ -3690,8 +3690,8 @@
       "price": 7300000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ و پنبه",
         "model": "دو تیکه",
@@ -3734,8 +3734,8 @@
       "price": 900000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "مخمل کبریتی",
         "model": "کبریتی",
@@ -3771,8 +3771,8 @@
       "price": 500000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "غواصی",
         "model": "غواصی",
@@ -3808,8 +3808,8 @@
       "price": 400000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه ماکان",
         "model": "سپهر",
@@ -3849,8 +3849,8 @@
       "price": 900000,
       "discount": null,
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه گلکسی",
         "model": "نایک",
@@ -3889,8 +3889,8 @@
         "value": 20
       },
       "audienceId": "boys",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "دورس ( بدون کرک )",
         "model": "بگ دایان",
@@ -4497,8 +4497,8 @@
       "price": 400000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "فوتر",
         "model": "برت",
@@ -4534,8 +4534,8 @@
       "price": 300000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "ساتن",
         "model": "برت",
@@ -4572,8 +4572,8 @@
       "price": 260000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "بافت",
         "model": "پاپیون",
@@ -4608,8 +4608,8 @@
       "price": 260000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "پولیشی برجسته",
         "model": "هندی",
@@ -4644,8 +4644,8 @@
       "price": 600000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "خز",
         "model": "روسی",
@@ -4678,8 +4678,8 @@
       "price": 200000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "کتان",
         "model": "اسپرت",
@@ -4709,8 +4709,8 @@
       "price": 200000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "کتان",
         "model": "اسپرت",
@@ -4741,8 +4741,8 @@
       "price": 110000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "چرم مصنوعی",
         "model": "شادان",
@@ -4777,8 +4777,8 @@
       "price": 400000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "کنفی وارداتی",
         "model": "کنفی",
@@ -4808,8 +4808,8 @@
       "price": 400000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "چرم مصنوعی",
         "model": "ساده",
@@ -4839,8 +4839,8 @@
       "price": 100000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "چرم مصنوعی",
         "model": "ونوس",
@@ -5042,8 +5042,8 @@
         "value": 40
       },
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "موهر",
         "model": "سامینا",
@@ -5077,8 +5077,8 @@
         "value": 40
       },
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "موهر",
         "model": "سامینا",
@@ -5112,8 +5112,8 @@
         "value": 40
       },
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "موهر",
         "model": "موهر",
@@ -5147,8 +5147,8 @@
         "value": 20
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "فوتر",
         "model": "اسپرت",
@@ -5198,8 +5198,8 @@
         "value": 40
       },
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "نخ برشکا",
         "model": "گندم",
@@ -5239,8 +5239,8 @@
         "value": 40
       },
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "حوله ای پشمی",
         "model": "گندم",
@@ -5289,8 +5289,8 @@
         "value": 40
       },
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "بافت",
         "model": "رینگی بافت",
@@ -5324,8 +5324,8 @@
       "price": 200000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "بافت",
         "model": "رینگی بافت",
@@ -5359,8 +5359,8 @@
       "price": 320000,
       "discount": null,
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "accessories",
+      "productType": "accessory",
       "attributes": {
         "material": "موهر",
         "model": "موهر",
@@ -5394,8 +5394,8 @@
         "value": 20
       },
       "audienceId": "kids",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ",
         "model": "رینگی",
@@ -5434,8 +5434,8 @@
         "value": 15
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "بافت",
         "model": "یقه گرد",
@@ -5474,8 +5474,8 @@
       "price": 700000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه ماکان",
         "model": "یقه گرد",
@@ -5510,8 +5510,8 @@
       "price": 700000,
       "discount": null,
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "پنبه ماکان",
         "model": "یقه گرد",
@@ -5549,8 +5549,8 @@
         "value": 20
       },
       "audienceId": "men",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "کتان",
         "model": "بوفالو",
@@ -5760,8 +5760,8 @@
         "value": 15
       },
       "audienceId": "women",
-      "categoryId": null,
-      "productType": null,
+      "categoryId": "clothing",
+      "productType": "clothing",
       "attributes": {
         "material": "نخ",
         "model": "خواب تدی",

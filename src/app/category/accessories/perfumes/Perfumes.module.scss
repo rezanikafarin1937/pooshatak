@@ -1,0 +1,119 @@
+.perfumes-page {
+  padding: 24px 0 48px;
+  color: var(--color-text);
+
+  &__breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    color: #777;
+
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: var(--color-secondary);
+      }
+    }
+  }
+
+  &__header {
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    margin: 0 0 12px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.8;
+  }
+
+  &__description {
+    max-width: 850px;
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+    line-height: 2.2;
+  }
+
+  &__back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 9px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-primary);
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-primary);
+      background-color: var(--color-primary);
+      color: #fff;
+    }
+  }
+
+  &__products {
+    margin-top: 32px;
+  }
+
+  &__products-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  &__products-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__products-count {
+    color: #777;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  &__empty {
+    padding: 40px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    color: #777;
+    line-height: 2;
+    text-align: center;
+  }
+
+  @media (max-width: 576px) {
+    padding-top: 16px;
+
+    &__breadcrumb {
+      margin-bottom: 20px;
+      font-size: 12px;
+    }
+
+    &__title {
+      font-size: 22px;
+    }
+
+    &__description {
+      font-size: 14px;
+    }
+
+    &__products-title {
+      font-size: 17px;
+    }
+  }
+}
