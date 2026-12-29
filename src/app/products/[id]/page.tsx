@@ -4,11 +4,9 @@ import { notFound } from "next/navigation";
 
 import Container from "@/components/common/Container/Container";
 import ZoomImage from "@/utils/zoom-image/ZoomImage";
+import ProductPurchase from "@/components/cart/ProductPurchase";
 
-import {
-  getProductById,
-  currency,
-} from "@/lib/data/products";
+import { getProductById, currency } from "@/lib/data/products";
 
 import { getCategoryById } from "@/lib/data/categories";
 import { productImagePath } from "@/utils/path";
@@ -112,9 +110,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductDetailsPage({
-  params,
-}: PageProps) {
+export default async function ProductDetailsPage({ params }: PageProps) {
   const { id } = await params;
 
   const product = getProductById(id);
@@ -127,10 +123,7 @@ export default async function ProductDetailsPage({
     ? getCategoryById(product.categoryId)
     : undefined;
 
-  const discountAmount = getDiscountAmount(
-    product.price,
-    product.discount,
-  );
+  const discountAmount = getDiscountAmount(product.price, product.discount);
 
   const finalPrice = product.price - discountAmount;
 
@@ -142,7 +135,7 @@ export default async function ProductDetailsPage({
         : 0;
 
   const audience = product.audienceId
-    ? audienceLabels[product.audienceId] ?? product.audienceId
+    ? (audienceLabels[product.audienceId] ?? product.audienceId)
     : null;
 
   const dimensions = product.attributes.dimensions;
@@ -160,9 +153,7 @@ export default async function ProductDetailsPage({
     sku: product.id,
     category: category?.title,
     color: product.colors.length ? product.colors : undefined,
-    size: product.size.options.length
-      ? product.size.options
-      : undefined,
+    size: product.size.options.length ? product.size.options : undefined,
   };
 
   const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
@@ -206,10 +197,7 @@ export default async function ProductDetailsPage({
             aria-label="تصاویر محصول"
           >
             {product.images.length > 0 ? (
-              <ZoomImage
-                images={product.images}
-                alt={product.title}
-              />
+              <ZoomImage images={product.images} alt={product.title} />
             ) : (
               <div className={styles["product-details__no-image"]}>
                 تصویری برای این محصول ثبت نشده است.
@@ -256,13 +244,23 @@ export default async function ProductDetailsPage({
               )}
 
               <div className={styles["product-details__price"]}>
-                <strong>
-                  {formatPrice(finalPrice)}
-                </strong>
+                <strong>{formatPrice(finalPrice)}</strong>
 
                 <span>{currency}</span>
               </div>
             </div>
+
+            <ProductPurchase
+              product={{
+                id: product.id,
+                title: product.title,
+                price: finalPrice,
+                currency,
+                image: product.images[0]
+                  ? productImagePath(product.images[0])
+                  : null,
+              }}
+            />
 
             {/* رنگ‌ها */}
             {product.colors.length > 0 && (
@@ -374,13 +372,11 @@ export default async function ProductDetailsPage({
             </div>
 
             <div className={styles["product-details__notice"]}>
-              <span className={styles["product-details__notice-icon"]}>
-                ✓
-              </span>
+              <span className={styles["product-details__notice-icon"]}>✓</span>
 
               <p>
-                برای مشاهده جزئیات محصول، تصاویر و ویژگی‌های ثبت‌شده را
-                بررسی کنید.
+                برای مشاهده جزئیات محصول، تصاویر و ویژگی‌های ثبت‌شده را بررسی
+                کنید.
               </p>
             </div>
           </section>

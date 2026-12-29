@@ -1,22 +1,20 @@
-
 import type { Metadata, Viewport } from "next";
 
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
 import BottomNavigation from "@/components/layout/BottomNavigation/BottomNavigation";
+import { CartProvider } from "@/context/CartContext";
 
 import "@/app/globals.scss";
-import "./globals.scss";
 
 const SITE_NAME = "پوشاتک";
 
-const SITE_URL = "https://example.com";
+const SITE_URL = "https://pooshatak.ir";
 
 const SITE_DESCRIPTION =
   "پوشاتک، فروشگاه آنلاین پوشاک زنانه، مردانه و بچگانه، کفش، کیف و اکسسوری؛ مجموعه‌ای متنوع از محصولات با سبک‌های متناسب با سلیقه خانواده ایرانی.";
 
-const DEFAULT_TITLE =
-  "پوشاتک | خرید آنلاین پوشاک، کفش، کیف و اکسسوری";
+const DEFAULT_TITLE = "پوشاتک | خرید آنلاین پوشاک، کفش، کیف و اکسسوری";
 
 const OG_IMAGE = "/images/og-image.jpg";
 
@@ -27,8 +25,6 @@ export const metadata: Metadata = {
     default: DEFAULT_TITLE,
     template: "%s | پوشاتک",
   },
-
-  
 
   description: SITE_DESCRIPTION,
 
@@ -137,15 +133,17 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body>
-        <Header />
+        <CartProvider>
+          <Header />
 
-        <main id="main-content" className="site-main">
-          {children}
-        </main>
+          <main id="main-content" className="site-main">
+            {children}
+          </main>
 
-        <Footer />
+          <Footer />
 
-        <BottomNavigation />
+          <BottomNavigation />
+        </CartProvider>
       </body>
     </html>
   );

@@ -1,0 +1,234 @@
+.product-purchase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--color-background-light);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
+
+  &__quantity-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+  }
+
+  &__label {
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+  }
+
+  &__quantity {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: 4px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  &__quantity-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    color: var(--color-primary);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-xl);
+    cursor: pointer;
+    transition: var(--transition-fast);
+
+    &:disabled {
+      color: var(--color-text-muted);
+      background: var(--color-background);
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-light);
+      outline-offset: 2px;
+    }
+  }
+
+  &__quantity-value {
+    min-width: 36px;
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  &__total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) 0;
+    border-top: 1px dashed var(--color-border);
+
+    span {
+      color: var(--color-text-light);
+      font-size: var(--font-size-sm);
+    }
+
+    strong {
+      color: var(--color-primary);
+      font-size: var(--font-size-lg);
+      font-weight: 800;
+      text-align: left;
+    }
+
+    small {
+      margin-right: 5px;
+      color: var(--color-text-light);
+      font-size: var(--font-size-xs);
+      font-weight: 500;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    width: 100%;
+    max-height: 45px;
+    padding: var(--spacing-md);
+    color: var(--color-surface);
+    background: linear-gradient(
+      135deg,
+      var(--color-primary),
+      var(--color-primary-dark)
+    );
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition:
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast),
+      background var(--transition-fast),
+      border-color var(--transition-fast);
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-primary-light);
+      outline-offset: 3px;
+    }
+  }
+
+  &__button-icon {
+    flex-shrink: 0;
+    font-size: var(--font-size-lg);
+  }
+
+  &__message {
+    margin: 0;
+    padding: var(--spacing-sm) var(--spacing-md);
+    color: var(--color-success);
+    background: rgba(61, 128, 93, 0.08);
+    border: 1px solid rgba(61, 128, 93, 0.2);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  // تبلت
+  @media (min-width: 481px) and (max-width: 768px) {
+    padding: var(--spacing-md);
+
+    &__button {
+      min-height: 45px;
+    }
+  }
+
+  // موبایل
+  @media (max-width: 480px) {
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+
+    &__quantity-row {
+      gap: var(--spacing-sm);
+    }
+
+    &__quantity-button {
+      width: 36px;
+      height: 36px;
+    }
+
+    &__total {
+      align-items: flex-start;
+
+      strong {
+        font-size: var(--font-size-base);
+      }
+    }
+
+    &__button {
+      max-height: 40px;
+      padding: 12px;
+      font-size: var(--font-size-sm);
+      border-radius: var(--radius-md);
+    }
+  }
+
+  // موبایل‌های بسیار کوچک
+  @media (max-width: 360px) {
+    padding: var(--spacing-sm);
+
+    &__quantity-row {
+      align-items: flex-start;
+    }
+
+    &__label {
+      font-size: var(--font-size-xs);
+    }
+
+    &__button {
+      max-height: 35px;
+      font-size: var(--font-size-xs);
+    }
+  }
+
+  // افکت فقط برای دستگاه‌های دارای ماوس
+  @media (hover: hover) and (pointer: fine) {
+    &__quantity-button:hover:not(:disabled) {
+      color: var(--color-surface);
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+    }
+
+    &__button:hover {
+      background: var(--color-secondary-dark);
+      border-color: var(--color-secondary-dark);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+  }
+}
