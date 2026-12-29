@@ -1,0 +1,14 @@
+.slider {
+  overflow-x: scroll;
+  user-select: none;
+  padding: 2rem 0;
+  display: flex;
+  justify-content: space-between;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  scrollbar-width: none;
+
+}

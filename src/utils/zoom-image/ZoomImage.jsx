@@ -1,67 +1,110 @@
-"use client";
+"use client"
 
 import { useState, useRef, useEffect } from "react";
-import { productImagePath } from "@/utils/path";
-import HorizontalScroll from "./HorizontalScroll";
+import HorizontalScroll from "./horizontal-scroll/HorizontalScroll";
+import { productImagePath } from "../path.js";
 import styles from "./zoomimage.module.scss";
 
-const ZoomImage = ({ images = [], alt = "تصویر محصول پوشانا" }) => {
+const getImagePath = (image) => {
+  // پشتیبانی از ساختار تصاویر ووکامرس
+  const imagePath =
+    typeof image === "string" ? image : image?.src;
+
+  if (!imagePath) return "";
+
+  // حفظ آدرس تصاویر خارجی
+  if (
+    /^(https?:)?\/\//i.test(imagePath) ||
+    imagePath.startsWith("data:")
+  ) {
+    return imagePath;
+  }
+
+  return imagePath.startsWith("/")
+    ? imagePath
+    : `/${imagePath}`;
+};
+
+/**
+ * @typedef {import("@/lib/products").ProductImage} ProductImage
+ */
+
+/**
+ * @param {{
+ *   images?: ProductImage[],
+ *   title?: string
+ * }} props
+ */
+const ZoomImage = ({ images = [], title = "تصویر محصول" }) => {
   const [activeImage, setActiveImage] = useState(0);
   const zoomImage = useRef(null);
 
+  // اصلاح مسیر تمام تصاویر
+  const imagePaths = images.map(getImagePath);
+
   useEffect(() => {
-    const el = zoomImage.current;
-
-    if (!el) return;
-
     function handleMouseEnter() {
-      el.style.backgroundSize = "500%";
+      this.style.backgroundSize = "500%";
     }
 
     function handleMouseLeave() {
-      el.style.backgroundSize = "cover";
-      el.style.backgroundPosition = "center";
+      this.style.backgroundSize = "cover";
+      this.style.backgroundPosition = "center";
     }
 
     function handleMouseMove(e) {
-      const x = (e.offsetX / el.offsetWidth) * 100;
-      const y = (e.offsetY / el.offsetHeight) * 100;
+      const x = (e.offsetX / this.offsetWidth) * 100;
+      const y = (e.offsetY / this.offsetHeight) * 100;
 
-      el.style.backgroundPosition = `${x}% ${y}%`;
+      this.style.backgroundPosition = `${x}% ${y}%`;
     }
 
-    el.addEventListener("mouseenter", handleMouseEnter);
-    el.addEventListener("mouseleave", handleMouseLeave);
-    el.addEventListener("mousemove", handleMouseMove);
+    const el = zoomImage.current;
+
+    if (el) {
+      el.addEventListener("mouseenter", handleMouseEnter);
+      el.addEventListener("mouseleave", handleMouseLeave);
+      el.addEventListener("mousemove", handleMouseMove);
+    }
 
     return () => {
-      el.removeEventListener("mouseenter", handleMouseEnter);
-      el.removeEventListener("mouseleave", handleMouseLeave);
-      el.removeEventListener("mousemove", handleMouseMove);
+      if (el) {
+        el.removeEventListener("mouseenter", handleMouseEnter);
+        el.removeEventListener("mouseleave", handleMouseLeave);
+        el.removeEventListener("mousemove", handleMouseMove);
+      }
     };
   }, []);
 
-  if (!images.length) return null;
+  if (!imagePaths.length) {
+    return null;
+  }
 
-  const activeImagePath = productImagePath(images[activeImage]);
+  // جلوگیری از خطا در صورت تغییر تعداد تصاویر
+  const safeActiveImage = Math.min(activeImage, imagePaths.length - 1);
 
   return (
-    <div className={styles.parent}>
+    <section
+      className={styles.parent}
+      aria-label={`تصاویر محصول ${title}`}
+    >
       <div className={styles.parent__thumbnails}>
-        {images.map((image, index) => (
+        {imagePaths.map((image, index) => (
           <button
-            key={index}
+            key={image + index}
             type="button"
             className={`${styles.parent__img} ${
-              index === activeImage ? styles.parent__active : ""
+              index === safeActiveImage ? styles.parent__active : ""
             }`}
+            aria-label={`نمایش تصویر ${index + 1} از ${title}`}
+            aria-pressed={index === safeActiveImage}
             onClick={() => setActiveImage(index)}
-            aria-label={`نمایش تصویر ${index + 1} از ${images.length} برای ${alt}`}
-            aria-pressed={index === activeImage}
           >
             <img
               src={productImagePath(image)}
-              alt={`${alt} - تصویر ${index + 1}`}
+              alt={`${title} - تصویر ${index + 1}`}
+              loading="lazy"
+              decoding="async"
             />
           </button>
         ))}
@@ -71,32 +114,36 @@ const ZoomImage = ({ images = [], alt = "تصویر محصول پوشانا" }) 
         ref={zoomImage}
         className={styles.parent__image}
         role="img"
-        aria-label={alt}
+        aria-label={`${title} - تصویر ${safeActiveImage + 1}`}
         style={{
-          backgroundImage: `url(${activeImagePath})`,
+          backgroundImage: `url(${productImagePath(images[safeActiveImage])})`,
         }}
       />
 
       <div className={styles.parent__horizontalscroll}>
         <HorizontalScroll gap="1px">
-          {images.map((image, index) => (
+          {imagePaths.map((image, index) => (
             <button
-              key={index}
+              key={image + index}
               type="button"
-              className={styles.parent__img}
+              className={`${styles.parent__img} ${
+                index === safeActiveImage ? styles.parent__active : ""
+              }`}
+              aria-label={`نمایش تصویر ${index + 1} از ${title}`}
+              aria-pressed={index === safeActiveImage}
               onClick={() => setActiveImage(index)}
-              aria-label={`نمایش تصویر ${index + 1} از ${images.length} برای ${alt}`}
-              aria-pressed={index === activeImage}
             >
               <img
-                src={productImagePath(image)}
-                alt={`${alt} - تصویر ${index + 1}`}
+                src={image}
+                alt={`${title} - تصویر ${index + 1}`}
+                loading="lazy"
+                decoding="async"
               />
             </button>
           ))}
         </HorizontalScroll>
       </div>
-    </div>
+    </section>
   );
 };
 

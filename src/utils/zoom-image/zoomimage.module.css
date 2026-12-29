@@ -3,44 +3,43 @@
   display: flex;
   flex-direction: row-reverse;
   gap: 0.5rem;
+  background-color: transparent;
 }
 
-@media (max-width: 425px) {
+@media (max-width: 768px) {
   .parent {
-    flex-direction: column;
+    flex-direction: column-reverse;
     direction: ltr;
   }
 }
 
 .parent__active {
-  outline: 2px solid var(--active-text);
-  border-radius: 0.5rem;
+  outline: 3px solid var(--color-secondary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
 .parent__thumbnails {
   display: flex;
   flex-direction: column;
-  justify-content: start;
+  justify-content: flex-start;
   align-items: center;
   overflow-y: scroll;
   overflow-x: hidden;
-  flex: 0 0 20%;
-  max-height: 100vh;
-  min-height: 100vh;
-  padding: .125rem 1rem;
+  flex: 1 1 25%;
+  height: 400px;
+  padding: 1rem;
+  transition: all 0.2s;
   scrollbar-width: thin;
-  scrollbar-color: var(--active-text) #eee;
+  scrollbar-color: var(--color-text-secondary) #eee;
 }
 
-@media (min-width: 426px) and (max-width: 768px) {
+@media (max-width: 768px) {
   .parent__thumbnails {
-    flex: 1 1 auto;
-  }
-}
-
-@media (max-width: 425px) {
-  .parent__thumbnails {
-    display: none;
+    flex-direction: row;
+    overflow-y: hidden;
+    overflow-x: scroll;
+    height: 100px;
   }
 }
 
@@ -50,7 +49,7 @@
 
 .parent__thumbnails::-webkit-scrollbar-thumb {
   background-color: var(--active-text);
-  border-radius: 10px;
+  border-radius: var(--border-radius);
 }
 
 .parent__thumbnails::-webkit-scrollbar-track {
@@ -60,12 +59,15 @@
 .parent__img {
   width: 100px;
   height: 100px;
-  border-radius: 0.5rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 1rem;
   margin-bottom: 0.25rem;
   flex: 0 0 100px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
-@media (max-width: 425px) {
+@media (max-width: 768px) {
   .parent__img {
     margin: 0 0.25rem;
   }
@@ -76,16 +78,14 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  border-radius: 0.5rem;
 }
 
 .parent__image {
   width: 77%;
-  min-height: 100vh;
-  max-height: 100vh;
+  height: 400px;
   display: flex;
   flex: 1 1 77%;
-  border-radius: 1rem;
+  border-radius: var(--radius-md);
   background-color: #eee;
   background-repeat: no-repeat;
   background-size: cover;
@@ -96,21 +96,13 @@
   cursor: zoom-in;
 }
 
-@media (max-width: 425px) {
+@media (max-width: 768px) {
   .parent__image {
     width: 100%;
     flex: 1 1 auto;
-    max-height: 400px;
-    min-height: 400px;
   }
 }
 
 .parent__horizontalscroll {
   display: none;
-}
-
-@media (max-width: 425px) {
-  .parent__horizontalscroll {
-    display: block;
-  }
 }
